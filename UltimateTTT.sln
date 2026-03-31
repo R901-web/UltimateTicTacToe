@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UltimateTTT", "UltimateTicTacToe\UltimateTTT.csproj", "{ABAEECE9-112C-4068-9F30-4DE0973E38CB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ABAEECE9-112C-4068-9F30-4DE0973E38CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABAEECE9-112C-4068-9F30-4DE0973E38CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABAEECE9-112C-4068-9F30-4DE0973E38CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABAEECE9-112C-4068-9F30-4DE0973E38CB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A51A262B-5B58-4EE6-963A-A7337B4B9243}
+	EndGlobalSection
+EndGlobal
