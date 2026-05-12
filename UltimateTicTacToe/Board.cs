@@ -2,14 +2,14 @@
 
 namespace UltimateTTT
 {
-    internal class Board
+    public class Board
     {
         State[,,,] fullBoard = new State[3, 3, 3, 3]; //1st 2 is big board, last 2 is small board  in row, col, row, col
 
-        internal bool compact { get; set; } //Print style
+        public bool compact { get; set; } //Print style
 
         //Indexers: 
-        internal State[,] this[Position boardPos] //returns the entire miniboard
+        public State[,] this[Position boardPos] //returns the entire miniboard
         {
             get
             {
@@ -24,7 +24,7 @@ namespace UltimateTTT
             }
         }
 
-        internal State this[Position boardPos, Position cellPos]
+        public State this[Position boardPos, Position cellPos]
         {
             get
             {
@@ -38,7 +38,7 @@ namespace UltimateTTT
             }
         }
 
-        internal void EmptyBoard()
+        public void EmptyBoard()
         {
             for (byte bigR = 0; bigR < 3; bigR++)
             {
@@ -59,7 +59,7 @@ namespace UltimateTTT
         //won boards = all dark red/dark blue
         //board to play in = red/blue
         //other boards = dark red/dark blue
-        internal void PrintBoard(Position cell, Position miniboard)
+        public void PrintBoard(Position cell, Position miniboard)
         {
             ConsoleColor defaultC = Console.ForegroundColor;
             for (byte bigR = 0; bigR < 3; bigR++) //each row of miniboard
@@ -73,7 +73,7 @@ namespace UltimateTTT
                         for (byte smallC = 0; smallC < 3; smallC++) //each cell
                         {
                             State s = fullBoard[bigR, bigC, smallR, smallC];
-                            State mini = GameState.CheckMini(this[new Position(bigR, bigC)]);
+                            State mini = GameState.CheckMini(this[new Position(bigR, bigC)]).winner;
                             //Is first cell in won miniboard row
                             if (mini != State.Empty && smallC == 0)
                             {
@@ -94,7 +94,7 @@ namespace UltimateTTT
                                 fullBoard[bigR, bigC, smallR, smallC + 1] == State.Empty &&
                                 fullBoard[bigR, bigC, smallR, smallC + 2] == State.Empty)
                             {
-                                Console.Write(compact ? "\u00B7 \u00B7 \u00B7" : " \u00B7 | \u00B7 | \u00B7 ");
+                                Console.Write(compact ? "\u00B7 \u00B7 \u00B7" : "   |   |   ");
                                 smallC += 2; //skip next 2
                             }
                             else //row not all empty + miniboard not won
@@ -113,7 +113,7 @@ namespace UltimateTTT
 
                                 //Cell and divider
                                 if (compact) { Console.Write((s == State.Empty) ? "\u00B7" : $"{s}"); }
-                                else { Console.Write((s == State.Empty) ? " \u00B7 " : $" {s} "); }
+                                else { Console.Write((s == State.Empty) ? "   " : $" {s} "); }
                                 Console.ForegroundColor = defaultC;
                                 if (smallC < 2) { Console.Write(compact ? " " : "|"); }
                             }
@@ -125,7 +125,7 @@ namespace UltimateTTT
                     {
                         for (byte i = 0; i < 3; i++) //For each column
                         {
-                            State mini = GameState.CheckMini(this[new Position(bigR, i)]);
+                            State mini = GameState.CheckMini(this[new Position(bigR, i)]).winner;
                             if (mini == State.Empty) { Console.ForegroundColor = defaultC; }
                             else { Console.ForegroundColor = (mini == State.X) ? ConsoleColor.DarkRed : ConsoleColor.DarkBlue; }
 
